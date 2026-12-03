@@ -12,16 +12,18 @@ class Position:
     def __str__(self) -> str:
         return f'{self.x},{self.y}'
 
-    def __eq__(self, value: Self) -> bool:
+    def __eq__(self, value: object, /) -> bool:
+        if not isinstance(value, Position):
+            return NotImplemented
         return self.x == value.x and self.y == value.y
 
     def __neq__(self, value: Self) -> bool:
         return self.x != value.x or self.y != value.y
 
-    def __add__(self, value: Self) -> Self:
+    def __add__(self, value: Position) -> Position:
         return Position(self.x + value.x, self.y + value.y)
 
-    def __mul__(self, value: int) -> Self:
+    def __mul__(self, value: int) -> Position:
         return Position(self.x * value, self.y * value)
 
     def __hash__(self) -> int:

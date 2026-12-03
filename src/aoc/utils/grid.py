@@ -130,3 +130,7 @@ def point_grid_edge_count(grid: list[list[str]], point: aoc.utils.types.Point) -
     if point.y == max_y:
         count += 1
     return count
+
+
+def dimensions(grid: list[list[str]]) -> tuple[int, int]:
+    return len(grid[0]), len(grid)
